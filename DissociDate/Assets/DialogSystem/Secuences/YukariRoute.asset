@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87da3c32bf5c9ba46b04abc88abbf11e, type: 3}
+  m_Name: YukariRoute
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  Dialog:
+  - rid: 8749808606312923265
+  - rid: 8749808609971404906
+  - rid: 8749808609971404907
+  references:
+    version: 2
+    RefIds:
+    - rid: 8749808606312923265
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 50aa9763857a9c8458af7b15dbc1b679, type: 2}
+          expression: 4
+        speakerIndex: 1
+        text: Umh bueno supongo otro dia te saludo bro me retiro
+    - rid: 8749808609971404906
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 4
+        speakerIndex: 0
+        text: bueno ya que se fue ese tipo
+    - rid: 8749808609971404907
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: que dices si te llevo recorrido por el instituto

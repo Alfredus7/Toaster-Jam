@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87da3c32bf5c9ba46b04abc88abbf11e, type: 3}
+  m_Name: Good
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  Dialog:
+  - rid: 6437260720812064899
+  - rid: 6437260720812064900
+  - rid: 6437260720812064901
+  - rid: 6437260720812064902
+  - rid: 6437260720812064903
+  - rid: 6437260720812064904
+  - rid: 6437260720812064905
+  - rid: 6437260725931474944
+  - rid: 6437260720812064907
+  - rid: 6437260720812064908
+  references:
+    version: 2
+    RefIds:
+    - rid: 6437260720812064899
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 1
+        text: "\xBFAliza? \xBFMe oyes?"
+    - rid: 6437260720812064900
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 7
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "S\xED, te oigo."
+    - rid: 6437260720812064901
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: Debo traer mis libros.
+    - rid: 6437260720812064902
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 4
+        speakerIndex: 0
+        text: "Es cierto. \xCDbamos a hacer tarea."
+    - rid: 6437260720812064903
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "Deber\xEDamos darnos prisa."
+    - rid: 6437260720812064904
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "S\xED\u2026 Nos vemos all\xE1\u2026"
+    - rid: 6437260720812064905
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "Yo te espero aqu\xED, para ir juntos."
+    - rid: 6437260720812064907
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters: []
+        speakerIndex: -1
+        text: '(Te vas junto con Arthur a estudiar) '
+    - rid: 6437260720812064908
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters: []
+        speakerIndex: -1
+        text: "\xBFSigo  So\xF1ando despierta?"
+    - rid: 6437260725931474944
+      type: {class: EventDialog, ns: , asm: Assembly-CSharp}
+      data:
+        dialogueEvent:
+          rid: 6437260725931474945
+    - rid: 6437260725931474945
+      type: {class: BackgroundChangeEvent, ns: , asm: Assembly-CSharp}
+      data:
+        background: {fileID: 21300000, guid: bbedf529f1f501043a777cc1e94f7263, type: 3}
+        transitionDuration: 0.5

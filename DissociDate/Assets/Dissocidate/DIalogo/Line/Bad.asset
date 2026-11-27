@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87da3c32bf5c9ba46b04abc88abbf11e, type: 3}
+  m_Name: Bad
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  Dialog:
+  - rid: 6437260720812064909
+  - rid: 6437260720812064910
+  - rid: 6437260720812064911
+  - rid: 6437260720812064912
+  - rid: 6437260720812064913
+  - rid: 6437260720812064914
+  - rid: 6437260720812064916
+  - rid: 6437260720812064915
+  - rid: 6437260720812064917
+  - rid: 6437260720812064920
+  - rid: 6437260720812064919
+  - rid: 6437260720812064922
+  - rid: 6437260720812064923
+  references:
+    version: 2
+    RefIds:
+    - rid: 6437260720812064909
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 1
+        text: "Oye, Aliza. \xBFEst\xE1s ah\xED?"
+    - rid: 6437260720812064910
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 1
+        text: "\xBFAliza?"
+    - rid: 6437260720812064911
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 1
+        text: "\xBFAliza estas Ahi? "
+    - rid: 6437260720812064912
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: ...
+    - rid: 6437260720812064913
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: "Creo que ir\xE9 mejor con Alicia. \xC9lla es buena con esta materia."
+    - rid: 6437260720812064914
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: "Ah\u2026 S\xED\u2026 \xC9l es mejor idea que esperar a Aliza en su mundo."
+    - rid: 6437260720812064915
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "\xBFCu\xE1nto tiempo disoci\xE9? He perdido mi oportunidad."
+    - rid: 6437260720812064916
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        speakerIndex: -1
+        text: (se va Arthur a buscar Alguien mas)
+    - rid: 6437260720812064917
+      type: {class: EventDialog, ns: , asm: Assembly-CSharp}
+      data:
+        dialogueEvent:
+          rid: 6437260720812064918
+    - rid: 6437260720812064918
+      type: {class: MusicChangeEvent, ns: , asm: Assembly-CSharp}
+      data:
+        music: {fileID: 8300000, guid: d611e104d9fe86040a403e4517beca20, type: 3}
+        fadeDuration: 1
+        loop: 1
+    - rid: 6437260720812064919
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters: []
+        speakerIndex: 0
+        text: "Al final, Aliza volvi\xF3 a su habitaci\xF3n arrepentida de no haber dejado de disociar."
+    - rid: 6437260720812064920
+      type: {class: EventDialog, ns: , asm: Assembly-CSharp}
+      data:
+        dialogueEvent:
+          rid: 6437260720812064921
+    - rid: 6437260720812064921
+      type: {class: BackgroundChangeEvent, ns: , asm: Assembly-CSharp}
+      data:
+        background: {fileID: 21300000, guid: 28f817fa89b08d848a45b5a058828b0d, type: 3}
+        transitionDuration: 0.5
+    - rid: 6437260720812064922
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters: []
+        speakerIndex: 0
+        text: Si tan solo pudiera volver a intentarlo y vencer a todos los enemigos a tiempo.
+    - rid: 6437260720812064923
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters: []
+        speakerIndex: 0
+        text: Si no entendiste, dije que pruebes reiniciando el juego.

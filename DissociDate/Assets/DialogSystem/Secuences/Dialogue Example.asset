@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87da3c32bf5c9ba46b04abc88abbf11e, type: 3}
+  m_Name: Dialogue Example
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  Dialog:
+  - rid: 8749808606312923235
+  - rid: 8749808606312923236
+  - rid: 8749808606312923270
+  - rid: 8749808606312923253
+  - rid: 8749808606312923266
+  - rid: 8749808606312923267
+  - rid: 8749808606312923268
+  - rid: 8749808606312923269
+  - rid: 8749808606312923262
+  references:
+    version: 2
+    RefIds:
+    - rid: 8749808606312923235
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters: []
+        speakerIndex: -1
+        text: 'tras acabar la clase de ingles piensas que haras en la tarde '
+    - rid: 8749808606312923236
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: oh hola alfredo que tal la clase
+    - rid: 8749808606312923253
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: bueno al menos no te dormiste en clase como cierto sujeto
+    - rid: 8749808606312923262
+      type: {class: ChoiceRoute, ns: , asm: Assembly-CSharp}
+      data:
+        choices:
+        - choiceText: 'me interesa conocer a junpei '
+          responseSequence: {fileID: 11400000, guid: a59979bb74e7ba94ea39896e9c06007b, type: 2}
+          modifiers:
+          - variable: {fileID: 11400000, guid: c932b259f0c19564e9228a6aee7efa43, type: 2}
+            operation: 0
+            amount: 1
+        - choiceText: estaba hablando solo con yukari
+          responseSequence: {fileID: 11400000, guid: 31a8d6105431c2f45b284cc0bcac2aae, type: 2}
+          modifiers:
+          - variable: {fileID: 11400000, guid: c932b259f0c19564e9228a6aee7efa43, type: 2}
+            operation: 1
+            amount: 1
+    - rid: 8749808606312923266
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 3
+        - character: {fileID: 11400000, guid: 50aa9763857a9c8458af7b15dbc1b679, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: 'hola recien transferido '
+    - rid: 8749808606312923267
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 3
+        - character: {fileID: 11400000, guid: 50aa9763857a9c8458af7b15dbc1b679, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: Justo llega ese sujeto
+    - rid: 8749808606312923268
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 50aa9763857a9c8458af7b15dbc1b679, type: 2}
+          expression: 18
+        speakerIndex: 1
+        text: 'hey solo venia a saludar '
+    - rid: 8749808606312923269
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 6
+        - character: {fileID: 11400000, guid: 50aa9763857a9c8458af7b15dbc1b679, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: ha crees que el quiera hablar Contigo
+    - rid: 8749808606312923270
+      type: {class: ChoiceDialog, ns: , asm: Assembly-CSharp}
+      data:
+        choices:
+        - choiceText: Bastante bien
+          responseLines:
+          - rid: 8749808606312923271
+          modifiers: []
+        - choiceText: bastante normal
+          responseLines:
+          - rid: 8749808606312923272
+          modifiers: []
+        - choiceText: 'bastante aburrido '
+          responseLines:
+          - rid: 8749808606312923273
+          modifiers: []
+    - rid: 8749808606312923271
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: me alegro ya te adaptaste rapido
+    - rid: 8749808606312923272
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 4
+        speakerIndex: 0
+        text: bueno supongo con el tiempo te acostumbras
+    - rid: 8749808606312923273
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: 9dcac0ae33d53254d8b22c4775f084c1, type: 2}
+          expression: 3
+        speakerIndex: 0
+        text: espero que la profesora no te haya escuchado

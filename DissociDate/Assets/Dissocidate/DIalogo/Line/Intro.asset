@@ -1,0 +1,545 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87da3c32bf5c9ba46b04abc88abbf11e, type: 3}
+  m_Name: Intro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  Dialog:
+  - rid: 6437260720812064838
+  - rid: 6437260720812064839
+  - rid: 6437260720812064840
+  - rid: 6437260720812064841
+  - rid: 6437260720812064842
+  - rid: 6437260720812064844
+  - rid: 6437260720812064845
+  - rid: 6437260720812064847
+  - rid: 6437260720812064846
+  - rid: 6437260720812064849
+  - rid: 6437260720812064853
+  - rid: 6437260720812064854
+  - rid: 6437260720812064855
+  - rid: 6437260720812064856
+  - rid: 6437260720812064857
+  - rid: 6437260720812064858
+  - rid: 6437260720812064859
+  - rid: 6437260720812064860
+  - rid: 6437260720812064861
+  - rid: 6437260720812064862
+  - rid: 6437260720812064863
+  - rid: 6437260720812064865
+  - rid: 6437260720812064870
+  - rid: 6437260720812064871
+  - rid: 6437260720812064872
+  - rid: 6437260720812064873
+  - rid: 6437260720812064874
+  - rid: 6437260720812064875
+  - rid: 6437260720812064876
+  - rid: 6437260720812064877
+  - rid: 6437260720812064878
+  - rid: 6437260720812064879
+  - rid: 6437260720812064880
+  - rid: 6437260720812064881
+  - rid: 6437260720812064882
+  - rid: 6437260720812064883
+  - rid: 6437260720812064884
+  - rid: 6437260720812064891
+  - rid: 6437260720812064888
+  - rid: 6437260720812064889
+  - rid: 6437260720812064890
+  references:
+    version: 2
+    RefIds:
+    - rid: 6437260720812064838
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: 'Mi nombre es Aliza.
+
+'
+    - rid: 6437260720812064839
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: Soy una chica normal en una escuela normal.
+    - rid: 6437260720812064840
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "Cada ma\xF1ana sigo la misma rutina aburrida por los pasillos del colegio.\r\n"
+    - rid: 6437260720812064841
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        speakerIndex: 0
+        text: "Ojal\xE1 pudiera equiparme y estar lista en un segundo."
+    - rid: 6437260720812064842
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        speakerIndex: 0
+        text: "Tal vez en el futuro haya trajes as\xED de avanzados\u2026\r\n"
+    - rid: 6437260720812064844
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "\xBFQu\xE9 m\xE1s deparar\xE1 el futuro? \xBFRobots?"
+    - rid: 6437260720812064845
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        speakerIndex: 0
+        text: "\xBFCu\xE1ntos disparos me aguantar\xEDa un robot?"
+    - rid: 6437260720812064846
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: -1
+        text: '[Arthur se acerca a Aliza en el pasillo del colegio]'
+    - rid: 6437260720812064847
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        speakerIndex: 0
+        text: "\xA1Pium! \xA1Pium! \xA1Pium!"
+    - rid: 6437260720812064849
+      type: {class: ChoiceDialog, ns: , asm: Assembly-CSharp}
+      data:
+        choices:
+        - choiceText: "\xA1Alerta de presencia rob\xF3tica!."
+          responseLines:
+          - rid: 6437260720812064927
+          modifiers:
+          - variable: {fileID: 11400000, guid: 3faad0fb154cdfc44af1e4ed022d3436, type: 2}
+            operation: 0
+            amount: 1
+        - choiceText: "Oh\u2026 hola\u2026 Buenos d\xEDas, Arthur."
+          responseLines:
+          - rid: 6437260720812064851
+          modifiers: []
+    - rid: 6437260720812064851
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: "Qu\xE9 sorpresa verte tan temprano por aqu\xED."
+    - rid: 6437260720812064853
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: "Buenos d\xEDas, Aliza. Me alegra saludarte."
+    - rid: 6437260720812064854
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: "Quer\xEDa hablar contigo un momento."
+    - rid: 6437260720812064855
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "\xBFConmigo\u2026? \xBFPara qu\xE9 querr\xE1 hablar conmigo?"
+    - rid: 6437260720812064856
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "\xBFEs una confesi\xF3n\u2026? Tiene que ser eso, \xBFno?"
+    - rid: 6437260720812064857
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 1
+        text: "Quer\xEDa saber si hiciste la tarea para ma\xF1ana."
+    - rid: 6437260720812064858
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 7
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "\xBFQue si hice la tarea?"
+    - rid: 6437260720812064859
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 4
+        speakerIndex: 0
+        text: Claro que la hice. Siempre pienso en mi futuro.
+    - rid: 6437260720812064860
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: El futuro es importante; hoy solo soy una chica normal.
+    - rid: 6437260720812064861
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "Pero en el futuro ser\xE9 alguien\u2026 m\xE1s alta y con mucho dinero."
+    - rid: 6437260720812064862
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "Ser\xE9 poderosa, nadie podr\xE1 vencerme. Ni siquiera un robot gigante."
+    - rid: 6437260720812064863
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: "Podr\xEDamos reunirnos para hacer la tarea juntos."
+    - rid: 6437260720812064865
+      type: {class: ChoiceDialog, ns: , asm: Assembly-CSharp}
+      data:
+        choices:
+        - choiceText: "Mi Arma de plasma est\xE1 listo para cualquier cosa."
+          responseLines:
+          - rid: 6437260720812064866
+          - rid: 6437260720812064867
+          modifiers:
+          - variable: {fileID: 11400000, guid: 3faad0fb154cdfc44af1e4ed022d3436, type: 2}
+            operation: 0
+            amount: 1
+        - choiceText: "Por supuesto, me encantar\xEDa."
+          responseLines:
+          - rid: 6437260720812064868
+          - rid: 6437260720812064869
+          modifiers: []
+    - rid: 6437260720812064866
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 7
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "M-me refiero a mis bol\xEDgrafos y cuadernos\u2026 \xA1S\xED, hag\xE1mosla juntos!"
+    - rid: 6437260720812064867
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 7
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "\xBFArma de plasma? Bueno, supondr\xE9 que es un s\xED\u2026 As\xED se habla."
+    - rid: 6437260720812064868
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "\xA1Justo estaba pensando en repasar esos temas contigo!"
+    - rid: 6437260720812064869
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: "\xA1Genial! As\xED se habla, Aliza."
+    - rid: 6437260720812064870
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 1
+        text: "\xBFEn d\xF3nde podr\xEDamos reunirnos?"
+    - rid: 6437260720812064871
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "Por m\xED est\xE1 bien donde sea."
+    - rid: 6437260720812064872
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "Bien, respond\xED con calma."
+    - rid: 6437260720812064873
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "Sigue as\xED, mant\xE9n la cobertura."
+    - rid: 6437260720812064874
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: "Creo que hay un lugar tranquilo cerca de aqu\xED."
+    - rid: 6437260720812064875
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 1
+        text: "Creo que s\xE9 de d\xF3nde hablas."
+    - rid: 6437260720812064876
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: Me gusta ese lugar.
+    - rid: 6437260720812064877
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "\xA1Lo hice! Fue una respuesta espectacular."
+    - rid: 6437260720812064878
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 0
+        text: Creo que va a abrir dentro de poco.
+    - rid: 6437260720812064879
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 0
+        speakerIndex: 1
+        text: "Incre\xEDble, deber\xEDamos ir ah\xED."
+    - rid: 6437260720812064880
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: La estoy rompiendo.
+    - rid: 6437260720812064881
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "Mis respuestas est\xE1n a a\xF1os luz del resto.  A\xF1os en el futuro\u2026"
+    - rid: 6437260720812064882
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "Con luces de ne\xF3n, circuitos y disparos por todas partes\u2026"
+    - rid: 6437260720812064883
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "\xBFQu\xE9 opinas? \xBFVamos luego?"
+    - rid: 6437260720812064884
+      type: {class: ChoiceDialog, ns: , asm: Assembly-CSharp}
+      data:
+        choices:
+        - choiceText: "\xA1Misi\xF3n aceptada! \xA1Rumbo a la zona de combate!"
+          responseLines:
+          - rid: 6437260720812064885
+          modifiers:
+          - variable: {fileID: 11400000, guid: 3faad0fb154cdfc44af1e4ed022d3436, type: 2}
+            operation: 0
+            amount: 1
+        - choiceText: "Claro\u2026 Vamos\u2026"
+          responseLines:
+          - rid: 6437260720812064886
+          modifiers: []
+    - rid: 6437260720812064885
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 0
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "\xA1D-digo, s\xED, vamos enseguida! (\xA1Prep\xE1rense, chatarras!)"
+    - rid: 6437260720812064886
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 7
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: "Dame un segundo para guardar mis cosas\u2026 (mi mente ya est\xE1 en otro lado)"
+    - rid: 6437260720812064888
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        speakerIndex: -1
+        text: "Luces de ne\xF3n, robots."
+    - rid: 6437260720812064889
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 1
+        speakerIndex: -1
+        text: Las luces artificiales invaden tu vista.
+    - rid: 6437260720812064890
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters: []
+        speakerIndex: 0
+        text: "Empu\xF1ando tu arsenal, sientes presencias con m\xE1s metal que alma acerc\xE1ndose."
+    - rid: 6437260720812064891
+      type: {class: EventDialog, ns: , asm: Assembly-CSharp}
+      data:
+        dialogueEvent:
+          rid: 6437260720812064892
+    - rid: 6437260720812064892
+      type: {class: MusicChangeEvent, ns: , asm: Assembly-CSharp}
+      data:
+        music: {fileID: 8300000, guid: f11f0e2e657c57a4080b3c66f0de93ba, type: 3}
+        fadeDuration: 1
+        loop: 1
+    - rid: 6437260720812064927
+      type: {class: DialogueLine, ns: , asm: Assembly-CSharp}
+      data:
+        characters:
+        - character: {fileID: 11400000, guid: b444988e9aa187d4d99140d643b4f83c, type: 2}
+          expression: 7
+        - character: {fileID: 11400000, guid: 6afb3f85124ab0243a09c5002253d44c, type: 2}
+          expression: 5
+        speakerIndex: 0
+        text: " \u2026Ah, eres t\xFA, hola."

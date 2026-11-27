@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5410075432e738048b1145248d7b87fe, type: 3}
+  m_Name: Junpei
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueCharacter
+  characterName: Junpei
+  portrait: {fileID: 320621783278775852, guid: 7362e92d5aa88dc488d168bce5baec6d, type: 3}
+  Material: {fileID: 0}
+  expressions:
+  - expression: 18
+    sprite: {fileID: -3531735738130402829, guid: 7362e92d5aa88dc488d168bce5baec6d, type: 3}
+  - expression: 1
+    sprite: {fileID: 7818587479921287566, guid: 7362e92d5aa88dc488d168bce5baec6d, type: 3}
+  - expression: 4
+    sprite: {fileID: 5076852238849013891, guid: 7362e92d5aa88dc488d168bce5baec6d, type: 3}
