@@ -4,15 +4,14 @@ using UnityEngine;
 [CustomPropertyDrawer(typeof(VariableModifier))]
 public class VariableModifierDrawer : PropertyDrawer
 {
-    private const float BarW = 3f;
-    private const float OpW = 78f;
-    private const float AmountW = 56f;
-    private const float Gap = 4f;
+    internal const float BarW = 3f;
+    internal const float OpW = 76f;
+    internal const float AmountW = 54f;
+    internal const float Gap = 4f;
 
-    private static readonly Color RowBg = new(0.13f, 0.13f, 0.13f, 1f);
-    private static readonly Color ModAddColor = new(0.55f, 0.90f, 0.55f, 1f);
-    private static readonly Color ModSubColor = new(0.95f, 0.55f, 0.55f, 1f);
-    private static readonly Color ModSetColor = new(0.55f, 0.75f, 0.95f, 1f);
+    private static readonly GUIContent VariableContent = new("", "Variable to modify");
+    private static readonly GUIContent OperationContent = new("", "Operation");
+    private static readonly GUIContent AmountContent = new("", "Amount");
 
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
         => EditorGUIUtility.singleLineHeight;
@@ -33,34 +32,30 @@ public class VariableModifierDrawer : PropertyDrawer
         EditorGUI.BeginProperty(pos, label, property);
 
         var op = (VariableOperation)opProp.enumValueIndex;
-        Color barColor = op switch
-        {
-            VariableOperation.Add => ModAddColor,
-            VariableOperation.Subtract => ModSubColor,
-            VariableOperation.Set => ModSetColor,
-            _ => Color.gray
-        };
+        Color barColor = DialogueDrawerUtility.GetOperationColor(op);
 
-        EditorGUI.DrawRect(pos, RowBg);
+        EditorGUI.DrawRect(pos, Color.Lerp(DialogueDrawerUtility.ItemBg, barColor, 0.08f));
         EditorGUI.DrawRect(new Rect(pos.x, pos.y, BarW, pos.height), barColor);
 
-        float x = pos.x + BarW + Gap;
-        float totalW = pos.width - BarW - Gap;
-        float varW = totalW - OpW - AmountW - Gap * 2;
+        GetColumnRects(pos, out Rect varRect, out Rect opRect, out Rect amountRect);
 
-        EditorGUI.PropertyField(
-            new Rect(x, pos.y, varW, pos.height),
-            varProp, GUIContent.none);
-
-        EditorGUI.PropertyField(
-            new Rect(x + varW + Gap, pos.y, OpW, pos.height),
-            opProp, GUIContent.none);
-
-        EditorGUI.PropertyField(
-            new Rect(x + varW + Gap + OpW + Gap, pos.y, AmountW, pos.height),
-            amountProp, GUIContent.none);
+        EditorGUI.PropertyField(varRect, varProp, VariableContent);
+        EditorGUI.PropertyField(opRect, opProp, OperationContent);
+        EditorGUI.PropertyField(amountRect, amountProp, AmountContent);
 
         EditorGUI.EndProperty();
+    }
+
+    /// <summary>Calcula las tres columnas de una fila de modifier.</summary>
+    internal static void GetColumnRects(Rect row, out Rect varRect, out Rect opRect, out Rect amountRect)
+    {
+        float x = row.x + BarW + Gap;
+        float totalW = Mathf.Max(0f, row.width - BarW - Gap);
+        float varW = Mathf.Max(0f, totalW - OpW - AmountW - Gap * 2f);
+
+        varRect = new Rect(x, row.y, varW, row.height);
+        opRect = new Rect(x + varW + Gap, row.y, OpW, row.height);
+        amountRect = new Rect(x + varW + Gap + OpW + Gap, row.y, AmountW, row.height);
     }
 }
 
@@ -72,20 +67,32 @@ internal static class VariableModifierListDrawer
 {
     public const float Gap = 4f;
     public const float BtnW = 22f;
+    private const float ItemGap = 2f;
+    private const float ColumnHeaderHeight = 14f;
 
+    // ------------------------------------------------------------------
+    //  ALTURA
+    // ------------------------------------------------------------------
     public static float GetHeight(SerializedProperty modsProp)
     {
         if (modsProp == null) return 0f;
-        float h = EditorGUIUtility.singleLineHeight + Gap;   // header
+
+        float h = EditorGUIUtility.singleLineHeight + Gap;
+        if (modsProp.arraySize > 0) h += ColumnHeaderHeight;
+
         for (int i = 0; i < modsProp.arraySize; i++)
         {
             var el = modsProp.GetArrayElementAtIndex(i);
-            h += EditorGUI.GetPropertyHeight(el, true) + 2;
+            h += EditorGUI.GetPropertyHeight(el, true) + ItemGap;
         }
+
         h += Gap;
         return h;
     }
 
+    // ------------------------------------------------------------------
+    //  DIBUJO
+    // ------------------------------------------------------------------
     public static void Draw(Rect pos, SerializedProperty modsProp, string label = "Modifiers")
     {
         if (modsProp == null) return;
@@ -93,43 +100,73 @@ internal static class VariableModifierListDrawer
         float y = pos.y;
 
         Rect headerRect = new(pos.x, y, pos.width, EditorGUIUtility.singleLineHeight);
-        float rightX = headerRect.xMax - BtnW * 2 - 4f;
+        DialogueDrawerUtility.DrawListHeader(
+            headerRect,
+            label,
+            modsProp.arraySize,
+            out bool addClicked,
+            out bool removeClicked);
 
-        EditorGUI.LabelField(
-            new Rect(headerRect.x, y, rightX - headerRect.x, headerRect.height),
-            $"{label} ({modsProp.arraySize})",
-            EditorStyles.boldLabel);
-
-        if (GUI.Button(new Rect(rightX, y, BtnW, headerRect.height), "+"))
-            AddModifier(modsProp);
-
-        using (new EditorGUI.DisabledScope(modsProp.arraySize == 0))
+        if (addClicked)
         {
-            if (GUI.Button(new Rect(rightX + BtnW + 4, y, BtnW, headerRect.height), "-"))
-                RemoveLast(modsProp);
+            AddModifier(modsProp);
+            return;
+        }
+        if (removeClicked)
+        {
+            DialogueDrawerUtility.RemoveLastElement(modsProp);
+            GUI.changed = true;
+            return;
         }
 
         y += EditorGUIUtility.singleLineHeight + Gap;
 
+        if (modsProp.arraySize == 0)
+            return;
+
+        // ---- Cabecera de columnas ----
+        Rect columnRect = new(pos.x, y, pos.width, ColumnHeaderHeight);
+        VariableModifierDrawer.GetColumnRects(
+            columnRect,
+            out Rect varHeader,
+            out Rect opHeader,
+            out Rect amountHeader);
+
+        EditorGUI.LabelField(varHeader, "Variable", DialogueDrawerUtility.TinyCaption);
+        EditorGUI.LabelField(opHeader, "Operation", DialogueDrawerUtility.TinyCaption);
+        EditorGUI.LabelField(amountHeader, "Amount", DialogueDrawerUtility.TinyCaption);
+        y += ColumnHeaderHeight;
+
+        // ---- Filas ----
         for (int i = 0; i < modsProp.arraySize; i++)
         {
             var el = modsProp.GetArrayElementAtIndex(i);
             float h = EditorGUI.GetPropertyHeight(el, true);
-            EditorGUI.PropertyField(new Rect(pos.x, y, pos.width, h), el, GUIContent.none, true);
-            y += h + 2;
+            EditorGUI.PropertyField(
+                new Rect(pos.x, y, pos.width, h),
+                el,
+                GUIContent.none,
+                true);
+            y += h + ItemGap;
         }
     }
 
+    // ------------------------------------------------------------------
+    //  ADD / REMOVE
+    // ------------------------------------------------------------------
     private static void AddModifier(SerializedProperty modsProp)
     {
-        modsProp.InsertArrayElementAtIndex(modsProp.arraySize);
-        modsProp.serializedObject.ApplyModifiedProperties();
-    }
+        DialogueDrawerUtility.AddElement(modsProp, el =>
+        {
+            var variable = el.FindPropertyRelative("variable");
+            if (variable != null) variable.objectReferenceValue = null;
 
-    private static void RemoveLast(SerializedProperty modsProp)
-    {
-        if (modsProp.arraySize == 0) return;
-        modsProp.DeleteArrayElementAtIndex(modsProp.arraySize - 1);
-        modsProp.serializedObject.ApplyModifiedProperties();
+            var operation = el.FindPropertyRelative("operation");
+            if (operation != null) operation.enumValueIndex = (int)VariableOperation.Add;
+
+            var amount = el.FindPropertyRelative("amount");
+            if (amount != null) amount.intValue = 1;
+        });
+        GUI.changed = true;
     }
 }

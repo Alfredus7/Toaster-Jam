@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   Dialog:
   - rid: 8749808606312923235
-  - rid: 8749808606312923236
   - rid: 8749808606312923270
   - rid: 8749808606312923253
+  - rid: 8749808606312923236
   - rid: 8749808606312923266
   - rid: 8749808606312923267
   - rid: 8749808606312923268
@@ -107,17 +107,17 @@ MonoBehaviour:
       type: {class: ChoiceDialog, ns: , asm: Assembly-CSharp}
       data:
         choices:
-        - choiceText: Bastante bien
+        - choiceText: 'bastante aburrido '
           responseLines:
-          - rid: 8749808606312923271
+          - rid: 8749808606312923273
           modifiers: []
         - choiceText: bastante normal
           responseLines:
           - rid: 8749808606312923272
           modifiers: []
-        - choiceText: 'bastante aburrido '
+        - choiceText: Bastante bien
           responseLines:
-          - rid: 8749808606312923273
+          - rid: 8749808606312923271
           modifiers: []
     - rid: 8749808606312923271
       type: {class: DialogueLine, ns: , asm: Assembly-CSharp}

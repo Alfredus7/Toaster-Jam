@@ -5,29 +5,39 @@ using UnityEngine;
 public class InlineChoiceDrawer : PropertyDrawer
 {
     private const float Gap = 4f;
-    private const float Pad = 4f;
-    private const float BtnW = 22f;
+    private const float Pad = 6f;
+    private const float HeaderHeight = DialogueDrawerUtility.ChoiceHeaderHeight;
+    private const float DragAreaWidth = 30f;
+    private const float ResponseLabelHeight = 16f;
+    private const float HintHeight = 22f;
 
+    // ------------------------------------------------------------------
+    //  ALTURA
+    // ------------------------------------------------------------------
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
-        // Header siempre visible (foldout con el texto del choice)
-        float headerH = EditorGUIUtility.singleLineHeight;
-        if (!property.isExpanded) return headerH;
+        if (!property.isExpanded) return HeaderHeight;
 
         var choiceText = property.FindPropertyRelative("choiceText");
         var responseLines = property.FindPropertyRelative("responseLines");
         var modifiers = property.FindPropertyRelative("modifiers");
 
-        float h = headerH + Gap + Pad;
-        h += EditorGUI.GetPropertyHeight(choiceText, true) + Gap;
-        h += EditorGUIUtility.singleLineHeight + Gap;   // header Response Lines
+        float tH = choiceText != null ? EditorGUI.GetPropertyHeight(choiceText, true) : 0f;
 
-        if (responseLines != null)
+        float h = HeaderHeight + Gap;
+        h += tH + Gap;
+        h += EditorGUIUtility.singleLineHeight + Gap; // header Response Lines
+
+        if (responseLines == null || responseLines.arraySize == 0)
+        {
+            h += HintHeight + Gap;
+        }
+        else
         {
             for (int i = 0; i < responseLines.arraySize; i++)
             {
                 var el = responseLines.GetArrayElementAtIndex(i);
-                h += EditorGUIUtility.singleLineHeight + 2;         // "[i] Line"
+                h += ResponseLabelHeight;
                 h += EditorGUI.GetPropertyHeight(el, true) + Gap;
             }
         }
@@ -37,20 +47,49 @@ public class InlineChoiceDrawer : PropertyDrawer
         return h;
     }
 
+    // ------------------------------------------------------------------
+    //  GUI
+    // ------------------------------------------------------------------
     public override void OnGUI(Rect pos, SerializedProperty property, GUIContent label)
     {
         EditorGUI.BeginProperty(pos, label, property);
+
+        EditorGUI.DrawRect(pos, DialogueDrawerUtility.ItemBg);
+        DialogueDrawerUtility.DrawBorder(pos, DialogueDrawerUtility.BorderColor);
 
         var choiceText = property.FindPropertyRelative("choiceText");
         var responseLines = property.FindPropertyRelative("responseLines");
         var modifiers = property.FindPropertyRelative("modifiers");
 
-        // ---- Foldout header (muestra el choiceText en vez de "Element N") ----
-        Rect foldRect = new(pos.x, pos.y, pos.width, EditorGUIUtility.singleLineHeight);
-        string header = GetHeader(choiceText);
+        int lineCount = responseLines?.arraySize ?? 0;
+        int modCount = modifiers?.arraySize ?? 0;
+        string summary = $"{lineCount} line{(lineCount == 1 ? "" : "s")}";
+        if (modCount > 0) summary += $"  ·  {modCount} mod";
 
+        Rect headerRect = new(pos.x, pos.y, pos.width, HeaderHeight);
+        EditorGUI.DrawRect(headerRect, DialogueDrawerUtility.ItemHeaderBg);
+        DialogueDrawerUtility.DrawAccent(headerRect, DialogueDrawerUtility.ChoiceAccent, 2f);
+        EditorGUI.DrawRect(
+            new Rect(headerRect.x, headerRect.yMax - 1f, headerRect.width, 1f),
+            DialogueDrawerUtility.Separator);
+
+        float lineH = EditorGUIUtility.singleLineHeight;
+        float summaryW = DialogueDrawerUtility.Mini.CalcSize(new GUIContent(summary)).x;
+        float foldWidth = Mathf.Max(0f, headerRect.width - summaryW - DragAreaWidth - 12f);
+
+        Rect foldRect = new(
+            headerRect.x + DragAreaWidth,
+            headerRect.y + (HeaderHeight - lineH) * 0.5f,
+            foldWidth,
+            lineH);
+        string header = DialogueDrawerUtility.GetChoiceHeader(choiceText, "Inline Choice (no text)");
         bool expanded = EditorGUI.Foldout(foldRect, property.isExpanded, header, true);
         property.isExpanded = expanded;
+
+        EditorGUI.LabelField(
+            new Rect(headerRect.xMax - summaryW - 6f, headerRect.y, summaryW, HeaderHeight),
+            summary,
+            DialogueDrawerUtility.Mini);
 
         if (!expanded)
         {
@@ -58,76 +97,92 @@ public class InlineChoiceDrawer : PropertyDrawer
             return;
         }
 
-        float y = foldRect.yMax + Gap + Pad;
+        float y = headerRect.yMax + Gap;
 
-        // choiceText
-        float tH = EditorGUI.GetPropertyHeight(choiceText, true);
-        EditorGUI.PropertyField(new Rect(pos.x, y, pos.width, tH),
-            choiceText, new GUIContent("Choice Text"));
-        y += tH + Gap;
+        // ---- Choice Text ----
+        if (choiceText != null)
+        {
+            float tH = EditorGUI.GetPropertyHeight(choiceText, true);
+            EditorGUI.PropertyField(
+                new Rect(pos.x, y, pos.width, tH),
+                choiceText,
+                new GUIContent("Choice Text"));
+            y += tH + Gap;
+        }
 
-        // Header Response Lines (+/-)
-        Rect headerRect = new(pos.x, y, pos.width, EditorGUIUtility.singleLineHeight);
-        float rightX = headerRect.xMax - BtnW * 2 - 4f;
+        // ---- Response Lines header ----
+        Rect headerContentRect = new(pos.x, y, pos.width, lineH);
+        DialogueDrawerUtility.DrawListHeader(
+            headerContentRect,
+            "Response Lines",
+            lineCount,
+            out bool addLine,
+            out bool removeLine);
 
-        EditorGUI.LabelField(
-            new Rect(headerRect.x, y, rightX - headerRect.x, headerRect.height),
-            $"Response Lines ({responseLines.arraySize})",
-            EditorStyles.boldLabel);
-
-        if (GUI.Button(new Rect(rightX, y, BtnW, headerRect.height), "+"))
+        if (addLine)
+        {
             AddResponseLine(responseLines);
-
-        using (new EditorGUI.DisabledScope(responseLines.arraySize == 0))
-        {
-            if (GUI.Button(new Rect(rightX + BtnW + 4, y, BtnW, headerRect.height), "-"))
-                RemoveLast(responseLines);
+            EditorGUI.EndProperty();
+            return;
         }
-        y += EditorGUIUtility.singleLineHeight + Gap;
-
-        // Response lines
-        for (int i = 0; i < responseLines.arraySize; i++)
+        if (removeLine)
         {
-            var el = responseLines.GetArrayElementAtIndex(i);
+            DialogueDrawerUtility.RemoveLastElement(responseLines);
+            GUI.changed = true;
+            EditorGUI.EndProperty();
+            return;
+        }
+        y += lineH + Gap;
 
-            Rect labelRect = new(pos.x, y, pos.width, EditorGUIUtility.singleLineHeight);
-            EditorGUI.LabelField(labelRect, $"[{i}]   Line", EditorStyles.boldLabel);
-            y += EditorGUIUtility.singleLineHeight + 2;
+        // ---- Response lines ----
+        if (responseLines == null || responseLines.arraySize == 0)
+        {
+            DialogueDrawerUtility.DrawHint(
+                new Rect(pos.x, y, pos.width, HintHeight),
+                "No response lines yet. Press + to add one.");
+            y += HintHeight + Gap;
+        }
+        else
+        {
+            for (int i = 0; i < responseLines.arraySize; i++)
+            {
+                var el = responseLines.GetArrayElementAtIndex(i);
 
-            float h = EditorGUI.GetPropertyHeight(el, true);
-            EditorGUI.PropertyField(new Rect(pos.x, y, pos.width, h),
-                el, GUIContent.none, true);
-            y += h + Gap;
+                EditorGUI.LabelField(
+                    new Rect(pos.x + 4f, y, Mathf.Max(0f, pos.width - 8f), ResponseLabelHeight),
+                    $"Response {i + 1}",
+                    DialogueDrawerUtility.SubHeader);
+                y += ResponseLabelHeight;
+
+                float h = EditorGUI.GetPropertyHeight(el, true);
+                EditorGUI.PropertyField(
+                    new Rect(pos.x, y, pos.width, h),
+                    el,
+                    GUIContent.none,
+                    true);
+                y += h + Gap;
+            }
         }
 
-        // Modifiers
+        // ---- Modifiers ----
         float mH = VariableModifierListDrawer.GetHeight(modifiers);
         VariableModifierListDrawer.Draw(new Rect(pos.x, y, pos.width, mH), modifiers);
 
         EditorGUI.EndProperty();
     }
 
-    private static string GetHeader(SerializedProperty choiceText)
-    {
-        string s = choiceText != null ? choiceText.stringValue : null;
-        if (string.IsNullOrWhiteSpace(s))
-            return "Inline Choice (sin texto)";
-        // Una sola línea, sin saltos de carro
-        return s.Replace("\r", " ").Replace("\n", " ").Trim();
-    }
-
+    // ------------------------------------------------------------------
+    //  RESPONSE LINES
+    // ------------------------------------------------------------------
     private static void AddResponseLine(SerializedProperty responseLines)
     {
-        responseLines.InsertArrayElementAtIndex(responseLines.arraySize);
-        var el = responseLines.GetArrayElementAtIndex(responseLines.arraySize - 1);
-        el.managedReferenceValue = new DialogueLine();
-        responseLines.serializedObject.ApplyModifiedProperties();
-    }
+        if (responseLines == null) return;
 
-    private static void RemoveLast(SerializedProperty responseLines)
-    {
-        if (responseLines.arraySize == 0) return;
-        responseLines.DeleteArrayElementAtIndex(responseLines.arraySize - 1);
-        responseLines.serializedObject.ApplyModifiedProperties();
+        DialogueDrawerUtility.AddElement(responseLines, el =>
+        {
+            el.managedReferenceValue = new DialogueLine();
+        });
+        responseLines.isExpanded = true;
+        GUI.changed = true;
     }
 }

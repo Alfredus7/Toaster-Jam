@@ -7,7 +7,7 @@ using System.Runtime.Serialization;
 using UnityEditor;
 using UnityEngine;
 
-internal static class SerializedReferenceCloner
+internal static class SerializedReferenceClonerDrawer
 {
     // ------------------------------------------------------------------
     //  Recorre TODO el subárbol de 'arrayProp', encuentra todas las

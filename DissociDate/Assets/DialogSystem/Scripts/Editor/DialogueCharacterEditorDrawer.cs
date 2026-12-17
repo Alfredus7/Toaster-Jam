@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 
 [CustomEditor(typeof(DialogueCharacter))]
-public class DialogueCharacterEditor : Editor
+public class DialogueCharacterEditorDrawer : Editor
 {
     private const float PortraitSize = 180f;
     private const float ExpressionThumb = 72f;
@@ -13,6 +13,13 @@ public class DialogueCharacterEditor : Editor
     private SerializedProperty portraitProp;
     private SerializedProperty materialProp;
     private SerializedProperty expressionsProp;
+
+    // Estilos cacheados (evita crear GUIStyle en cada repaint).
+    private GUIStyle titleStyle;
+    private GUIStyle countStyle;
+    private GUIStyle sectionStyle;
+    private GUIStyle emptyPortraitStyle;
+    private GUIStyle emptyThumbStyle;
 
     // Material temporal para preview (evita ensuciar el asset compartido)
     private Material tempPreviewMat;
@@ -34,12 +41,54 @@ public class DialogueCharacterEditor : Editor
         }
     }
 
+    private void EnsureStyles()
+    {
+        if (titleStyle != null) return;
+
+        titleStyle = new GUIStyle(EditorStyles.boldLabel)
+        {
+            fontSize = 16,
+            alignment = TextAnchor.MiddleLeft,
+            padding = new RectOffset(12, 0, 0, 0),
+            clipping = TextClipping.Clip
+        };
+        titleStyle.normal.textColor = new Color(0.94f, 0.94f, 0.96f);
+
+        countStyle = new GUIStyle(EditorStyles.miniBoldLabel)
+        {
+            alignment = TextAnchor.MiddleRight,
+            padding = new RectOffset(0, 12, 0, 0)
+        };
+        countStyle.normal.textColor = new Color(0.65f, 0.65f, 0.70f);
+
+        sectionStyle = new GUIStyle(EditorStyles.boldLabel)
+        {
+            fontSize = 12,
+            alignment = TextAnchor.MiddleLeft,
+            padding = new RectOffset(10, 0, 0, 0)
+        };
+        sectionStyle.normal.textColor = new Color(0.88f, 0.88f, 0.90f);
+
+        emptyPortraitStyle = new GUIStyle(EditorStyles.centeredGreyMiniLabel)
+        {
+            alignment = TextAnchor.MiddleCenter,
+            wordWrap = true
+        };
+
+        emptyThumbStyle = new GUIStyle(EditorStyles.centeredGreyMiniLabel)
+        {
+            alignment = TextAnchor.MiddleCenter,
+            fontSize = 9
+        };
+    }
+
     // ================================================================
     //  ROOT
     // ================================================================
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
+        EnsureStyles();
 
         DrawBanner();
         EditorGUILayout.Space(10);
@@ -70,22 +119,14 @@ public class DialogueCharacterEditor : Editor
         EditorGUI.DrawRect(new Rect(rect.x, rect.y, 4, rect.height),
                            new Color(0.35f, 0.75f, 1f));
 
-        var titleStyle = new GUIStyle(EditorStyles.boldLabel)
-        {
-            fontSize = 16,
-            alignment = TextAnchor.MiddleLeft,
-            padding = new RectOffset(12, 0, 0, 0)
-        };
-        titleStyle.normal.textColor = new Color(0.94f, 0.94f, 0.96f);
-        EditorGUI.LabelField(rect, title, titleStyle);
-
-        var countStyle = new GUIStyle(EditorStyles.miniBoldLabel)
-        {
-            alignment = TextAnchor.MiddleRight,
-            padding = new RectOffset(0, 12, 0, 0)
-        };
-        countStyle.normal.textColor = new Color(0.65f, 0.65f, 0.70f);
-        EditorGUI.LabelField(rect, $"{count} expression{(count == 1 ? "" : "s")}", countStyle);
+        EditorGUI.LabelField(
+            new Rect(rect.x, rect.y, rect.width, rect.height),
+            title,
+            titleStyle);
+        EditorGUI.LabelField(
+            new Rect(rect.x, rect.y, rect.width, rect.height),
+            $"{count} expression{(count == 1 ? "" : "s")}",
+            countStyle);
     }
 
     // ================================================================
@@ -149,17 +190,16 @@ public class DialogueCharacterEditor : Editor
                 removeIndex = i;
         }
 
-        if (removeIndex >= 0)
+        if (removeIndex >= 0 && removeIndex < expressionsProp.arraySize)
         {
-            var toDelete = expressionsProp.GetArrayElementAtIndex(removeIndex);
-            if (toDelete.FindPropertyRelative("sprite").objectReferenceValue != null)
-                expressionsProp.DeleteArrayElementAtIndex(removeIndex);
+            // Es una lista de clases serializables (no UnityEngine.Object):
+            // DeleteArrayElementAtIndex elimina el elemento en una sola llamada.
             expressionsProp.DeleteArrayElementAtIndex(removeIndex);
         }
 
         EditorGUILayout.Space(4);
 
-        if (GUILayout.Button("+  Add Expression", GUILayout.Height(26)))
+        if (GUILayout.Button(new GUIContent("+  Add Expression", "Add a new expression card"), GUILayout.Height(26)))
             AddExpressionSmart();
     }
 
@@ -192,13 +232,13 @@ public class DialogueCharacterEditor : Editor
 
         // --- Campos ---
         float fieldsX = thumbRect.xMax + 10;
-        float fieldsW = cardRect.xMax - fieldsX - 40;
+        float fieldsW = Mathf.Max(0f, cardRect.xMax - fieldsX - 40);
 
         Rect lbl1 = new Rect(fieldsX, cardRect.y + CardPadding, fieldsW, 14);
         GUI.Label(lbl1, "Expression", EditorStyles.miniLabel);
 
         Rect fld1 = new Rect(fieldsX, lbl1.yMax + 1, fieldsW, EditorGUIUtility.singleLineHeight);
-        if (GUI.Button(fld1, expression.ToString(), EditorStyles.popup))
+        if (GUI.Button(fld1, new GUIContent(expression.ToString(), "Change expression"), EditorStyles.popup))
             ShowExpressionMenu(exprProp);
 
         Rect lbl2 = new Rect(fieldsX, fld1.yMax + 6, fieldsW, 14);
@@ -209,8 +249,11 @@ public class DialogueCharacterEditor : Editor
 
         // --- Botón delete ---
         Rect delRect = new Rect(cardRect.xMax - 30, cardRect.y + CardPadding, 22, 22);
-        if (GUI.Button(delRect, "✕"))
-            return true;
+        Color oldBg = GUI.backgroundColor;
+        GUI.backgroundColor = new Color(1f, 0.72f, 0.72f, 1f);
+        bool delete = GUI.Button(delRect, new GUIContent("✕", "Delete expression"));
+        GUI.backgroundColor = oldBg;
+        if (delete) return true;
 
         return false;
     }
@@ -273,14 +316,7 @@ public class DialogueCharacterEditor : Editor
         EditorGUI.DrawRect(new Rect(rect.x, rect.y, 3, rect.height),
                            new Color(0.35f, 0.75f, 1f));
 
-        var style = new GUIStyle(EditorStyles.boldLabel)
-        {
-            fontSize = 12,
-            alignment = TextAnchor.MiddleLeft,
-            padding = new RectOffset(10, 0, 0, 0)
-        };
-        style.normal.textColor = new Color(0.88f, 0.88f, 0.90f);
-        EditorGUI.LabelField(rect, title, style);
+        EditorGUI.LabelField(rect, title, sectionStyle);
 
         EditorGUILayout.Space(4);
     }
@@ -295,12 +331,7 @@ public class DialogueCharacterEditor : Editor
 
         if (sprite == null)
         {
-            var s = new GUIStyle(EditorStyles.centeredGreyMiniLabel)
-            {
-                alignment = TextAnchor.MiddleCenter,
-                wordWrap = true
-            };
-            GUI.Label(image, "No portrait", s);
+            GUI.Label(image, "No portrait", emptyPortraitStyle);
             return;
         }
 
@@ -315,16 +346,11 @@ public class DialogueCharacterEditor : Editor
 
         if (sprite == null)
         {
-            var s = new GUIStyle(EditorStyles.centeredGreyMiniLabel)
-            {
-                alignment = TextAnchor.MiddleCenter,
-                fontSize = 9
-            };
-            GUI.Label(inner, "empty", s);
+            GUI.Label(inner, "empty", emptyThumbStyle);
             return;
         }
 
-        DrawSpritePreview(inner, sprite, null);
+        DialogueDrawerUtility.DrawSprite(inner, sprite, Color.white);
     }
 
     private void DrawSpritePreview(Rect rect, Sprite sprite, Material mat)
@@ -332,15 +358,8 @@ public class DialogueCharacterEditor : Editor
         if (sprite == null || Event.current.type != EventType.Repaint)
             return;
 
-        Texture2D tex = sprite.texture;
-        if (tex == null) return;
-
-        Rect tr = sprite.textureRect;
-        Rect uv = new Rect(
-            tr.x / tex.width,
-            tr.y / tex.height,
-            tr.width / tex.width,
-            tr.height / tex.height);
+        if (!DialogueDrawerUtility.TryGetSpriteTexture(sprite, out var tex, out var uv))
+            return;
 
         if (mat == null)
         {

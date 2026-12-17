@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -6,37 +5,19 @@ using UnityEngine;
 public class DialogueTypeDrawer : PropertyDrawer
 {
     private const float PortraitSize = 64f;
-    private const float Padding = 6f;
-    private const float MinTextHeight = 42f;
-    private const float Gap = 2f;
-    private const float TypeBarWidth = 3f;
-    private const float TypeLabelH = 14f;
     private const float MiniPortraitSize = 32f;
     private const float MiniGap = 4f;
-
-    private static readonly Color BgColor = new(0.13f, 0.13f, 0.13f, 1f);
-    private static readonly Color PortraitBg = new(0.25f, 0.25f, 0.25f, 1f);
-    private static readonly Color TypeLabelBg = new(0f, 0f, 0f, 0.65f);
-    private static readonly Color LineBarColor = new(0.40f, 0.40f, 0.40f, 1f);
-    private static readonly Color ChoiceDialogBar = new(0.30f, 0.55f, 0.90f, 1f);
-    private static readonly Color ChoiceRouteBar = new(0.95f, 0.65f, 0.20f, 1f);
-    // >>> EVENT
-    private static readonly Color EventDialogBar = new(0.20f, 0.85f, 0.85f, 1f);
-    private static readonly Color ErrorBg = new(0.50f, 0.15f, 0.15f, 1f);
-
-    private static readonly Color SpeakerOutlineColor = new(1f, 0.85f, 0.20f, 1f);
-    private static readonly Color NonSpeakerTint = new(0.45f, 0.45f, 0.45f, 1f);
-
-    private static readonly Color ModAddColor = new(0.55f, 0.90f, 0.55f, 1f);
-    private static readonly Color ModSubColor = new(0.95f, 0.55f, 0.55f, 1f);
-    private static readonly Color ModSetColor = new(0.55f, 0.75f, 0.95f, 1f);
-
-    // >>> EVENT
-    private const float ChangeBtnWidth = 90f;
+    private const float Gap = 4f;
+    private const float Padding = 6f;
+    private const float MinTextHeight = 48f;
+    private const float TextHeaderHeight = 14f;
+    private const float TypeBarWidth = 3f;
+    private const float TypeLabelH = 14f;
+    private const float ChangeBtnWidth = 82f;
     private const float EmptyEventHelpHeight = 44f;
 
     // ------------------------------------------------------------------
-    //  HEIGHT
+    //  ALTURAS
     // ------------------------------------------------------------------
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
@@ -47,11 +28,12 @@ public class DialogueTypeDrawer : PropertyDrawer
             return EditorGUIUtility.singleLineHeight + 8f;
 
         return node switch
+
         {
             ChoiceDialog => GetChoiceBlockHeight(property),
             ChoiceRoute => GetChoiceBlockHeight(property),
             DialogueLine => GetLineHeight(property),
-            EventDialog => GetEventDialogHeight(property), // >>> EVENT
+            EventDialog => GetEventDialogHeight(property),
             _ => EditorGUIUtility.singleLineHeight
         };
     }
@@ -63,21 +45,22 @@ public class DialogueTypeDrawer : PropertyDrawer
 
         string text = textProp?.stringValue ?? "";
         float textH = Mathf.Max(
-            EditorGUIUtility.singleLineHeight * CountLines(text) + Padding * 2,
+            EditorGUIUtility.singleLineHeight * CountLines(text) + Padding * 2f,
             MinTextHeight);
 
         float charsH = charsProp != null
             ? EditorGUI.GetPropertyHeight(charsProp, true)
             : 0f;
 
-        return Padding
+        return Padding * 2f
              + PortraitSize
              + Gap
              + MiniPortraitSize
              + Gap
+             + TextHeaderHeight
+             + 2f
              + textH
-             + (charsProp != null ? Gap + charsH : 0f)
-             + Padding;
+             + (charsProp != null ? Gap + charsH : 0f);
     }
 
     private float GetChoiceBlockHeight(SerializedProperty property)
@@ -89,25 +72,21 @@ public class DialogueTypeDrawer : PropertyDrawer
             : EditorGUIUtility.singleLineHeight;
 
         float previewH = GetModifierPreviewHeight(choicesProp);
-        return Padding * 2 + choicesH + previewH;
+        return Padding * 2f + choicesH + previewH;
     }
 
-    // >>> EVENT
     private float GetEventDialogHeight(SerializedProperty property)
     {
         var evtProp = property.FindPropertyRelative("dialogueEvent");
         float lineH = EditorGUIUtility.singleLineHeight;
 
-        float contentH;
-        if (evtProp == null || evtProp.managedReferenceValue == null)
-            contentH = EmptyEventHelpHeight;
-        else
-            contentH = GetManagedRefFieldsHeight(evtProp);
+        float contentH = (evtProp == null || evtProp.managedReferenceValue == null)
+            ? EmptyEventHelpHeight
+            : GetManagedRefFieldsHeight(evtProp);
 
-        return Padding * 2 + lineH + Gap + contentH;
+        return Padding * 2f + lineH + Gap + contentH;
     }
 
-    // >>> EVENT
     private static float GetManagedRefFieldsHeight(SerializedProperty managedRefProp)
     {
         if (managedRefProp == null || managedRefProp.managedReferenceValue == null)
@@ -161,53 +140,54 @@ public class DialogueTypeDrawer : PropertyDrawer
         }
 
         EditorGUI.BeginProperty(pos, label, property);
-        EditorGUI.DrawRect(pos, BgColor);
+        EditorGUI.DrawRect(pos, DialogueDrawerUtility.PanelBg);
 
         switch (node)
         {
             case ChoiceDialog: DrawChoiceBlock(pos, property, false); break;
             case ChoiceRoute: DrawChoiceBlock(pos, property, true); break;
             case DialogueLine line: DrawDialogueLineBlock(pos, property, line); break;
-            case EventDialog: DrawEventDialogBlock(pos, property); break; // >>> EVENT
+            case EventDialog: DrawEventDialogBlock(pos, property); break;
         }
 
         EditorGUI.EndProperty();
     }
 
     // ------------------------------------------------------------------
-    //  EVENT DIALOG  // >>> EVENT
+    //  EVENT DIALOG
     // ------------------------------------------------------------------
     private void DrawEventDialogBlock(Rect pos, SerializedProperty property)
     {
-        EditorGUI.DrawRect(new Rect(pos.x, pos.y, TypeBarWidth, pos.height), EventDialogBar);
+        EditorGUI.DrawRect(new Rect(pos.x, pos.y, TypeBarWidth, pos.height), DialogueDrawerUtility.EventAccent);
 
         pos.x += TypeBarWidth + Padding;
-        pos.width -= TypeBarWidth + Padding * 2;
+        pos.width -= TypeBarWidth + Padding * 2f;
         pos.y += Padding;
-        pos.height -= Padding * 2;
+        pos.height -= Padding * 2f;
 
         var evtProp = property.FindPropertyRelative("dialogueEvent");
         float lineH = EditorGUIUtility.singleLineHeight;
 
-        // Header: "Event: <Tipo>" + [Change...]
         Rect headerRect = new(pos.x, pos.y, pos.width, lineH);
-        string typeName = evtProp?.managedReferenceValue?.GetType().Name ?? "(sin evento)";
+        string typeName = evtProp?.managedReferenceValue?.GetType().Name ?? "(no event)";
 
         EditorGUI.LabelField(
             new Rect(headerRect.x, headerRect.y,
-                     headerRect.width - ChangeBtnWidth - Gap, headerRect.height),
+                     Mathf.Max(0f, headerRect.width - ChangeBtnWidth - Gap), headerRect.height),
             $"Event: {typeName}",
-            EditorStyles.boldLabel);
+            DialogueDrawerUtility.FoldoutLabel);
 
         if (GUI.Button(
-            new Rect(headerRect.xMax - ChangeBtnWidth, headerRect.y,
-                     ChangeBtnWidth, headerRect.height),
-            "Change..."))
+            new Rect(headerRect.xMax - ChangeBtnWidth, headerRect.y, ChangeBtnWidth, headerRect.height),
+            new GUIContent("Change...", "Choose event type")))
         {
             ShowEventTypeMenu(evtProp);
         }
 
-        // Contenido
+        EditorGUI.DrawRect(
+            new Rect(pos.x, headerRect.yMax + 1f, pos.width, 1f),
+            DialogueDrawerUtility.Separator);
+
         float contentY = headerRect.yMax + Gap;
         float contentH = pos.yMax - contentY;
         if (contentH <= 0f) return;
@@ -217,7 +197,7 @@ public class DialogueTypeDrawer : PropertyDrawer
         if (evtProp == null || evtProp.managedReferenceValue == null)
         {
             EditorGUI.HelpBox(contentRect,
-                "Sin evento asignado. Usa 'Change...' para elegir uno.",
+                "No event assigned. Use 'Change...' to choose one.",
                 MessageType.Warning);
             return;
         }
@@ -225,7 +205,6 @@ public class DialogueTypeDrawer : PropertyDrawer
         DrawManagedRefFields(contentRect, evtProp);
     }
 
-    // >>> EVENT
     private static void DrawManagedRefFields(Rect rect, SerializedProperty managedRefProp)
     {
         if (managedRefProp == null || managedRefProp.managedReferenceValue == null) return;
@@ -238,14 +217,13 @@ public class DialogueTypeDrawer : PropertyDrawer
         while (it.NextVisible(enterChildren) && !SerializedProperty.EqualContents(it, end))
         {
             float h = EditorGUI.GetPropertyHeight(it, true);
-            if (y + h > rect.yMax) break;
+            if (y + h > rect.yMax + 0.5f) break;
             EditorGUI.PropertyField(new Rect(rect.x, y, rect.width, h), it, true);
             y += h + Gap;
             enterChildren = false;
         }
     }
 
-    // >>> EVENT (sin botón Clear)
     private static void ShowEventTypeMenu(SerializedProperty evtProp)
     {
         if (evtProp == null) return;
@@ -268,38 +246,35 @@ public class DialogueTypeDrawer : PropertyDrawer
     }
 
     // ------------------------------------------------------------------
-    //  DialogueLine
+    //  DIALOGUE LINE
     // ------------------------------------------------------------------
     private void DrawDialogueLineBlock(Rect pos, SerializedProperty property, DialogueLine node)
     {
-        EditorGUI.DrawRect(new Rect(pos.x, pos.y, TypeBarWidth, pos.height), LineBarColor);
+        EditorGUI.DrawRect(new Rect(pos.x, pos.y, TypeBarWidth, pos.height), DialogueDrawerUtility.LineAccent);
 
         pos.x += TypeBarWidth + Padding;
-        pos.width -= TypeBarWidth + Padding * 2;
+        pos.width -= TypeBarWidth + Padding * 2f;
         pos.y += Padding;
-        pos.height -= Padding * 2;
+        pos.height -= Padding * 2f;
 
         var charsProp = property.FindPropertyRelative("characters");
         var speakerProp = property.FindPropertyRelative("speakerIndex");
         var textProp = property.FindPropertyRelative("text");
 
         if (charsProp != null)
-            SerializedReferenceCloner.FixDuplicateReferences(charsProp);
+            SerializedReferenceClonerDrawer.FixDuplicateReferences(charsProp);
 
-        int speakerIdx = speakerProp?.intValue ?? 0;
         int charsCount = charsProp?.arraySize ?? 0;
-
-        int displayIdx = speakerIdx;
-        if (charsCount == 0) displayIdx = -1;
-        else if (displayIdx >= charsCount) displayIdx = charsCount - 1;
+        int rawSpeaker = speakerProp?.intValue ?? -1;
+        int speakerIdx = (rawSpeaker >= 0 && rawSpeaker < charsCount) ? rawSpeaker : -1;
 
         CharacterInDialogue speaker = null;
         SerializedProperty speakerEl = null;
-        if (displayIdx >= 0 && charsProp != null && displayIdx < charsProp.arraySize)
+        if (speakerIdx >= 0 && charsProp != null && charsProp.arraySize > speakerIdx)
         {
-            speakerEl = charsProp.GetArrayElementAtIndex(displayIdx);
-            if (node?.characters != null && displayIdx < node.characters.Length)
-                speaker = node.characters[displayIdx];
+            speakerEl = charsProp.GetArrayElementAtIndex(speakerIdx);
+            if (node?.characters != null && speakerIdx < node.characters.Length)
+                speaker = node.characters[speakerIdx];
         }
 
         var character = speaker?.character;
@@ -308,73 +283,122 @@ public class DialogueTypeDrawer : PropertyDrawer
 
         float lineH = EditorGUIUtility.singleLineHeight;
 
+        // ---- Retrato ----
         Rect portraitRect = new(pos.x, pos.y, PortraitSize, PortraitSize);
-        DrawSprite(portraitRect, character != null ? character.GetPortrait(expression) : null);
+        DialogueDrawerUtility.DrawSprite(
+            portraitRect,
+            character != null ? character.GetPortrait(expression) : null,
+            Color.white,
+            true);
+        DialogueDrawerUtility.DrawBorder(portraitRect, DialogueDrawerUtility.BorderColor);
         DrawTypeLabel(portraitRect, "Line");
 
-        float rightX = pos.x + PortraitSize + Padding;
-        float rightW = pos.width - PortraitSize - Padding;
+        // ---- Columna derecha: hablante + expresión ----
+        float rightX = pos.x + PortraitSize + Gap;
+        float rightW = Mathf.Max(0f, pos.width - PortraitSize - Gap);
 
-        Rect nameRect = new(rightX, pos.y + 2, rightW, lineH);
-        EditorGUI.LabelField(nameRect,
-            character != null ? character.characterName : "Sin personaje",
-            EditorStyles.boldLabel);
+        EditorGUI.LabelField(new Rect(rightX, pos.y, rightW, 12f), "SPEAKER", DialogueDrawerUtility.TinyCaption);
 
-        Rect exprRect = new(rightX, nameRect.yMax + Gap, rightW, lineH);
+        string speakerName = character != null
+            ? (string.IsNullOrEmpty(character.characterName) ? character.name : character.characterName)
+            : "No speaker";
+        EditorGUI.LabelField(
+            new Rect(rightX, pos.y + 12f, rightW, lineH),
+            speakerName,
+            DialogueDrawerUtility.FoldoutLabel);
+
+        Rect exprRect = new(rightX, pos.y + 12f + lineH + 2f, rightW, lineH);
         if (exprProp != null && character != null)
-            DrawExpressionPopup(exprRect, exprProp, character);
+            DialogueDrawerUtility.DrawExpressionPopup(exprRect, exprProp, character);
         else
-            EditorGUI.LabelField(exprRect, "(agrega un personaje abajo)", EditorStyles.miniLabel);
+            EditorGUI.LabelField(exprRect, "Add a character to choose expression", DialogueDrawerUtility.Mini);
 
+        // ---- Fila de miniaturas de hablantes ----
         float thumbsY = pos.y + PortraitSize + Gap;
         Rect thumbsRect = new(pos.x, thumbsY, pos.width, MiniPortraitSize);
-        DrawSpeakerThumbnails(thumbsRect, charsProp, speakerProp);
+        DrawSpeakerThumbnails(thumbsRect, charsProp, speakerProp, speakerIdx);
 
-        float textY = thumbsY + MiniPortraitSize + Gap;
+        // ---- Texto ----
+        string rawText = textProp?.stringValue ?? "";
+        float textHeaderY = thumbsY + MiniPortraitSize + Gap;
+        Rect textHeaderRect = new(pos.x, textHeaderY, pos.width, TextHeaderHeight);
+        EditorGUI.LabelField(textHeaderRect, "TEXT", DialogueDrawerUtility.TinyCaption);
+
+        if (!string.IsNullOrEmpty(rawText))
+        {
+            int words = CountWords(rawText);
+            string stats = $"{words} word{(words == 1 ? "" : "s")} · {rawText.Length} chars";
+            EditorGUI.LabelField(
+                new Rect(pos.x + 36f, textHeaderRect.y, Mathf.Max(0f, pos.width - 36f), textHeaderRect.height),
+                stats,
+                DialogueDrawerUtility.Mini);
+        }
+        else
+        {
+            EditorGUI.LabelField(
+                new Rect(pos.x + 36f, textHeaderRect.y, Mathf.Max(0f, pos.width - 36f), textHeaderRect.height),
+                "Empty line",
+                DialogueDrawerUtility.Mini);
+        }
+
+        float textY = textHeaderY + TextHeaderHeight + 2f;
         float textH = Mathf.Max(
-            lineH * CountLines(textProp?.stringValue ?? "") + Padding * 2,
+            lineH * CountLines(rawText) + Padding * 2f,
             MinTextHeight);
-        EditorGUI.PropertyField(
-            new Rect(pos.x, textY, pos.width, textH),
-            textProp, new GUIContent(" "));
+        if (textProp != null)
+        {
+            EditorGUI.PropertyField(
+                new Rect(pos.x, textY, pos.width, textH),
+                textProp,
+                GUIContent.none);
+        }
 
+        // ---- Array de personajes ----
         if (charsProp != null)
         {
             float arrY = textY + textH + Gap;
             float arrH = pos.yMax - arrY;
             if (arrH > 0f)
+            {
                 EditorGUI.PropertyField(
                     new Rect(pos.x, arrY, pos.width, arrH),
                     charsProp,
                     new GUIContent("Characters"),
                     true);
+            }
         }
     }
 
     // ------------------------------------------------------------------
-    //  Miniaturas
+    //  MINIATURAS
     // ------------------------------------------------------------------
     private static void DrawSpeakerThumbnails(
-        Rect rowRect, SerializedProperty charsProp, SerializedProperty speakerProp)
+        Rect rowRect,
+        SerializedProperty charsProp,
+        SerializedProperty speakerProp,
+        int speakerIdx)
     {
-        int n = charsProp?.arraySize ?? 0;
-        int speakerIdx = speakerProp != null ? speakerProp.intValue : -1;
-
+        int count = charsProp?.arraySize ?? 0;
         float x = rowRect.x;
 
+        // NONE
         Rect noneRect = new(x, rowRect.y, MiniPortraitSize, MiniPortraitSize);
-        if (GUI.Button(noneRect, new GUIContent("", "Ninguno"), GUIStyle.none))
+        DrawNoneThumbnail(noneRect);
+        if (speakerIdx == -1) DialogueDrawerUtility.DrawOutline(noneRect, DialogueDrawerUtility.SpeakerOutlineColor, 2f);
+        else if (noneRect.Contains(Event.current.mousePosition))
+            DialogueDrawerUtility.DrawOutline(noneRect, DialogueDrawerUtility.HoverOutlineColor, 1f);
+
+        GUI.Label(noneRect, "NONE", DialogueDrawerUtility.CenteredMiniBold);
+        if (GUI.Button(noneRect, new GUIContent("", "No speaker"), GUIStyle.none))
         {
             if (speakerProp != null) speakerProp.intValue = -1;
             GUI.changed = true;
         }
-        EditorGUI.DrawRect(noneRect, new Color(0.13f, 0.13f, 0.13f, 1f));
-        GUI.Label(noneRect, "NONE", EditorStyles.centeredGreyMiniLabel);
-        if (speakerIdx == -1) DrawOutline(noneRect, SpeakerOutlineColor, 2f);
-
+        EditorGUIUtility.AddCursorRect(noneRect, MouseCursor.Link);
         x += MiniPortraitSize + MiniGap;
 
-        for (int i = 0; i < n; i++)
+        // Personajes
+        for (int i = 0; i < count; i++)
         {
             var el = charsProp.GetArrayElementAtIndex(i);
             var charP = el.FindPropertyRelative("character");
@@ -383,63 +407,55 @@ public class DialogueTypeDrawer : PropertyDrawer
             var ch = charP?.objectReferenceValue as DialogueCharacter;
             var expr = exprP != null ? (DialogueExpression)exprP.enumValueIndex : DialogueExpression.Neutral;
             var sprite = ch != null ? ch.GetPortrait(expr) : null;
-            string name = ch != null ? ch.characterName : "(vacío)";
+            string name = ch != null
+                ? (string.IsNullOrEmpty(ch.characterName) ? ch.name : ch.characterName)
+                : "(empty)";
 
             Rect r = new(x, rowRect.y, MiniPortraitSize, MiniPortraitSize);
-            if (GUI.Button(r, new GUIContent("", $"[{i}] {name}"), GUIStyle.none))
+            DialogueDrawerUtility.DrawSprite(r, sprite, (i == speakerIdx) ? Color.white : DialogueDrawerUtility.NonSpeakerTint);
+
+            if (i == speakerIdx)
+                DialogueDrawerUtility.DrawOutline(r, DialogueDrawerUtility.SpeakerOutlineColor, 2f);
+            else if (r.Contains(Event.current.mousePosition))
+                DialogueDrawerUtility.DrawOutline(r, DialogueDrawerUtility.HoverOutlineColor, 1f);
+
+            if (GUI.Button(r, new GUIContent("", $"[{i}] {name} · {expr}"), GUIStyle.none))
             {
                 if (speakerProp != null) speakerProp.intValue = i;
                 GUI.changed = true;
             }
-
-            Color tint = (i == speakerIdx) ? Color.white : NonSpeakerTint;
-            DrawMiniSprite(r, sprite, tint);
-            if (i == speakerIdx) DrawOutline(r, SpeakerOutlineColor, 2f);
-
+            EditorGUIUtility.AddCursorRect(r, MouseCursor.Link);
             x += MiniPortraitSize + MiniGap;
         }
 
-        float labelX = x + Gap * 2;
-        if (labelX < rowRect.xMax)
+        // Añadir personaje rápido
+        if (charsProp != null && x + DialogueDrawerUtility.MiniButtonWidth <= rowRect.xMax)
         {
-            string speakerName = "(Ninguno)";
-            if (speakerIdx >= 0 && speakerIdx < n)
-            {
-                var el = charsProp.GetArrayElementAtIndex(speakerIdx);
-                var ch = el.FindPropertyRelative("character")?.objectReferenceValue as DialogueCharacter;
-                speakerName = ch != null ? ch.characterName : "(vacío)";
-            }
+            Rect addRect = new(
+                x,
+                rowRect.y + (MiniPortraitSize - 18f) * 0.5f,
+                DialogueDrawerUtility.MiniButtonWidth,
+                18f);
 
-            Rect labelRect = new(labelX, rowRect.y, rowRect.xMax - labelX, MiniPortraitSize);
-            EditorGUI.LabelField(labelRect, $"Speaker: {speakerName}", EditorStyles.boldLabel);
+            if (GUI.Button(addRect, new GUIContent("+", "Add character"), EditorStyles.miniButton))
+            {
+                DialogueDrawerUtility.AddElement(charsProp, el =>
+                {
+                    var c = el.FindPropertyRelative("character");
+                    if (c != null) c.objectReferenceValue = null;
+                    var e = el.FindPropertyRelative("expression");
+                    if (e != null) e.enumValueIndex = (int)DialogueExpression.Neutral;
+                });
+                charsProp.isExpanded = true;
+                GUI.changed = true;
+            }
         }
     }
 
-    private static void DrawMiniSprite(Rect rect, Sprite sprite, Color tint)
+    private static void DrawNoneThumbnail(Rect rect)
     {
-        EditorGUI.DrawRect(rect, PortraitBg);
-        if (sprite == null) return;
-        if (Event.current.type != EventType.Repaint) return;
-
-        Texture2D tex = sprite.texture;
-        if (tex == null) return;
-
-        Rect tr = sprite.textureRect;
-        Rect uv = new Rect(tr.x / tex.width, tr.y / tex.height,
-                           tr.width / tex.width, tr.height / tex.height);
-
-        var old = GUI.color;
-        GUI.color = tint;
-        GUI.DrawTextureWithTexCoords(rect, tex, uv, true);
-        GUI.color = old;
-    }
-
-    private static void DrawOutline(Rect r, Color c, float thickness)
-    {
-        EditorGUI.DrawRect(new Rect(r.x, r.y, r.width, thickness), c);
-        EditorGUI.DrawRect(new Rect(r.x, r.yMax - thickness, r.width, thickness), c);
-        EditorGUI.DrawRect(new Rect(r.x, r.y, thickness, r.height), c);
-        EditorGUI.DrawRect(new Rect(r.xMax - thickness, r.y, thickness, r.height), c);
+        EditorGUI.DrawRect(rect, new Color(0.13f, 0.13f, 0.14f, 1f));
+        DialogueDrawerUtility.DrawBorder(rect, DialogueDrawerUtility.BorderColor);
     }
 
     // ------------------------------------------------------------------
@@ -447,24 +463,25 @@ public class DialogueTypeDrawer : PropertyDrawer
     // ------------------------------------------------------------------
     private void DrawChoiceBlock(Rect pos, SerializedProperty property, bool isRoute)
     {
-        Color barColor = isRoute ? ChoiceRouteBar : ChoiceDialogBar;
+        Color barColor = isRoute ? DialogueDrawerUtility.RouteAccent : DialogueDrawerUtility.ChoiceAccent;
         EditorGUI.DrawRect(new Rect(pos.x, pos.y, TypeBarWidth, pos.height), barColor);
 
         pos.x += TypeBarWidth + Padding;
-        pos.width -= TypeBarWidth + Padding * 2;
+        pos.width -= TypeBarWidth + Padding * 2f;
         pos.y += Padding;
-        pos.height -= Padding * 2;
+        pos.height -= Padding * 2f;
 
         var choicesProp = property.FindPropertyRelative("choices");
         if (choicesProp == null) return;
 
-        SerializedReferenceCloner.FixDuplicateReferences(choicesProp);
+        SerializedReferenceClonerDrawer.FixDuplicateReferences(choicesProp);
 
         float choicesH = ChoiceListDrawer.GetHeight(choicesProp);
         ChoiceListDrawer.Draw(
             new Rect(pos.x, pos.y, pos.width, choicesH),
             choicesProp,
-            isRoute ? "Routes" : "Choices");
+            isRoute ? "Routes" : "Choices",
+            isRoute);
 
         float previewY = pos.y + choicesH + 4f;
         float previewH = pos.yMax - previewY;
@@ -512,8 +529,10 @@ public class DialogueTypeDrawer : PropertyDrawer
     {
         string indexStr = $"[{choiceIndex}] ";
         float indexW = EditorStyles.miniBoldLabel.CalcSize(new GUIContent(indexStr)).x;
-        EditorGUI.LabelField(new Rect(rect.x, rect.y, indexW, rect.height),
-            indexStr, EditorStyles.miniBoldLabel);
+        EditorGUI.LabelField(
+            new Rect(rect.x, rect.y, indexW, rect.height),
+            indexStr,
+            EditorStyles.miniBoldLabel);
 
         float x = rect.x + indexW;
         float rightLimit = rect.xMax;
@@ -526,28 +545,15 @@ public class DialogueTypeDrawer : PropertyDrawer
 
             var op = (VariableOperation)mod.FindPropertyRelative("operation").enumValueIndex;
             int amount = mod.FindPropertyRelative("amount").intValue;
-
-            string opStr = op switch
-            {
-                VariableOperation.Add => "+",
-                VariableOperation.Subtract => "-",
-                VariableOperation.Set => "=",
-                _ => "?"
-            };
-            string text = $"  {varRef.displayName} {opStr}{amount}";
+            string text = $"  {varRef.displayName} {DialogueDrawerUtility.GetOperationSymbol(op)}{amount}";
             float w = EditorStyles.miniLabel.CalcSize(new GUIContent(text)).x;
 
             if (x + w > rightLimit) break;
 
-            var style = new GUIStyle(EditorStyles.miniLabel);
-            style.normal.textColor = op switch
-            {
-                VariableOperation.Add => ModAddColor,
-                VariableOperation.Subtract => ModSubColor,
-                VariableOperation.Set => ModSetColor,
-                _ => Color.white
-            };
-            EditorGUI.LabelField(new Rect(x, rect.y, w, rect.height), text, style);
+            EditorGUI.LabelField(
+                new Rect(x, rect.y, w, rect.height),
+                text,
+                DialogueDrawerUtility.GetOperationLabelStyle(op));
             x += w;
         }
     }
@@ -571,50 +577,12 @@ public class DialogueTypeDrawer : PropertyDrawer
     }
 
     // ------------------------------------------------------------------
-    //  DROPDOWN FILTRADO
-    // ------------------------------------------------------------------
-    internal static void DrawExpressionPopup(
-        Rect rect, SerializedProperty exprProp, DialogueCharacter character)
-    {
-        var current = (DialogueExpression)exprProp.enumValueIndex;
-
-        var available = new List<DialogueExpression> { DialogueExpression.Neutral };
-        if (character != null && character.expressions != null)
-        {
-            foreach (var e in character.expressions)
-            {
-                if (e == null || e.sprite == null) continue;
-                if (available.Contains(e.expression)) continue;
-                available.Add(e.expression);
-            }
-        }
-
-        string display = current.ToString();
-        if (!available.Contains(current))
-            display += "  (no asignada)";
-
-        if (!GUI.Button(rect, display, EditorStyles.popup)) return;
-
-        var menu = new GenericMenu();
-        foreach (var expr in available)
-        {
-            var captured = expr;
-            menu.AddItem(new GUIContent(expr.ToString()), captured == current, () =>
-            {
-                exprProp.enumValueIndex = (int)captured;
-                exprProp.serializedObject.ApplyModifiedProperties();
-            });
-        }
-        menu.ShowAsContext();
-    }
-
-    // ------------------------------------------------------------------
-    //  ERROR / helpers
+    //  ERROR / HELPERS
     // ------------------------------------------------------------------
     private static void DrawMissingType(Rect pos)
     {
-        EditorGUI.DrawRect(pos, ErrorBg);
-        Rect inner = new(pos.x + 4, pos.y + 2, pos.width - 8, pos.height - 4);
+        EditorGUI.DrawRect(pos, DialogueDrawerUtility.ErrorBg);
+        Rect inner = new(pos.x + 4f, pos.y + 2f, pos.width - 8f, pos.height - 4f);
         EditorGUI.HelpBox(inner,
             "Tipo no asignado. Elimina este nodo y agrégalo de nuevo con los botones de arriba.",
             MessageType.Error);
@@ -627,27 +595,8 @@ public class DialogueTypeDrawer : PropertyDrawer
             portraitRect.yMax - TypeLabelH,
             portraitRect.width,
             TypeLabelH);
-        EditorGUI.DrawRect(labelRect, TypeLabelBg);
-        GUI.Label(labelRect, typeName, EditorStyles.miniLabel);
-    }
-
-    private void DrawSprite(Rect rect, Sprite sprite)
-    {
-        EditorGUI.DrawRect(rect, PortraitBg);
-        if (sprite == null)
-        {
-            EditorGUI.HelpBox(rect, "No\nPortrait", MessageType.None);
-            return;
-        }
-        if (Event.current.type != EventType.Repaint) return;
-
-        Texture2D tex = sprite.texture;
-        if (tex == null) return;
-
-        Rect tr = sprite.textureRect;
-        Rect uv = new Rect(tr.x / tex.width, tr.y / tex.height,
-                           tr.width / tex.width, tr.height / tex.height);
-        GUI.DrawTextureWithTexCoords(rect, tex, uv);
+        EditorGUI.DrawRect(labelRect, DialogueDrawerUtility.TypeLabelBg);
+        GUI.Label(labelRect, typeName, DialogueDrawerUtility.CenteredMiniBold);
     }
 
     private static int CountLines(string s)
@@ -656,6 +605,26 @@ public class DialogueTypeDrawer : PropertyDrawer
         int count = 1;
         for (int i = 0; i < s.Length; i++)
             if (s[i] == '\n') count++;
+        return count;
+    }
+
+    private static int CountWords(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return 0;
+        int count = 0;
+        bool inWord = false;
+        for (int i = 0; i < s.Length; i++)
+        {
+            if (char.IsWhiteSpace(s[i]))
+            {
+                inWord = false;
+            }
+            else if (!inWord)
+            {
+                count++;
+                inWord = true;
+            }
+        }
         return count;
     }
 }
